@@ -86,7 +86,7 @@ app.get('/api/health', (req, res) => {
 if (process.env.NODE_ENV === 'production') {
   app.use(express.static(CLIENT_BUILD_PATH));
 
-  app.get('*', (req, res) => {
+  app.get('/{*splat}', (req, res) => {
     res.sendFile(path.join(CLIENT_BUILD_PATH, 'index.html'));
   });
 } else {
